@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="borderPane" prefHeight="628.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fhac.estation.openjfx.WindowEvse">
+   <right>
+      <Pane fx:id="paneDc" prefHeight="238.0" prefWidth="393.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" BorderPane.alignment="CENTER">
+         <children>
+            <Label alignment="CENTER" layoutX="47.0" layoutY="184.0" prefHeight="19.0" prefWidth="74.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Stecker Art" textFill="#ab8080" />
+            <ComboBox fx:id="connectorsDC" layoutX="193.0" layoutY="180.0" onMouseClicked="#getConnectorDC" prefHeight="25.0" prefWidth="124.0" promptText="Select Me" />
+            <Label alignment="CENTER" layoutX="27.0" layoutY="84.0" prefHeight="19.0" prefWidth="133.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Maximale Ladeleistung" textFill="#ab8080" />
+            <TextField fx:id="maxLeistung" alignment="CENTER_RIGHT" layoutX="193.0" layoutY="80.0" prefHeight="25.0" prefWidth="124.0" promptText="[kW]" style="-fx-background-color: #515a5a; -fx-text-fill: white; -fx-border-color: #2874a6;" />
+         </children>
+      </Pane>
+   </right>
+   <bottom>
+      <Pane prefHeight="64.0" prefWidth="780.0" style="-fx-background-color: #283747;" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="excelButton" layoutX="595.0" layoutY="20.0" mnemonicParsing="false" onAction="#insertToExcel" style="-fx-background-color: #515a5a; -fx-border-color: #2874a6;" text="send to Excel" textFill="WHITE" />
+            <Button fx:id="databaseButton" layoutX="437.0" layoutY="20.0" mnemonicParsing="false" onAction="#insertToDataBase" prefHeight="25.0" prefWidth="115.0" style="-fx-background-color: #515a5a; -fx-border-color: #2874a6;" text="send to Database" textFill="WHITE" />
+         </children>
+      </Pane>
+   </bottom>
+   <top>
+      <Pane prefHeight="210.0" prefWidth="781.0" style="-fx-background-color: #283747; -fx-border-color: #2874a6;" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="nameEvse" layoutX="522.0" layoutY="105.0" prefHeight="25.0" prefWidth="169.0" style="-fx-background-color: #515a5a; -fx-border-color: #2874a6; -fx-text-fill: white;" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="149.0" layoutY="14.0" prefHeight="83.0" prefWidth="447.0" text="Evse Window" textAlignment="CENTER" textFill="#ab8080" wrapText="true">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="39.0" layoutY="106.0" prefHeight="23.0" prefWidth="60.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="ID" textFill="#ab8080" />
+            <Label fx:id="idLabel" alignment="CENTER" layoutX="119.0" layoutY="106.0" prefHeight="23.0" prefWidth="284.0" style="-fx-background-color: #515a5a; -fx-border-color: #2874a6;" textFill="WHITE" />
+            <RadioButton fx:id="AC" layoutX="315.0" layoutY="160.0" mnemonicParsing="false" onMouseClicked="#getSelectedStromTyp" text="AC" textFill="#ab8080">
+               <toggleGroup>
+                  <ToggleGroup fx:id="radioButtons" />
+               </toggleGroup></RadioButton>
+            <Label layoutX="205.0" layoutY="159.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Strom Typ" textFill="#ab8080" />
+            <RadioButton fx:id="DC" layoutX="419.0" layoutY="160.0" mnemonicParsing="false" onMouseClicked="#getSelectedStromTyp" prefHeight="17.0" prefWidth="47.0" text="DC" textFill="#ab8080" toggleGroup="$radioButtons" />
+            <Label alignment="CENTER" layoutX="436.0" layoutY="106.0" prefHeight="23.0" prefWidth="60.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Name" textFill="#ab8080" />
+         </children>
+      </Pane>
+   </top>
+   <left>
+      <Pane fx:id="paneAc" prefHeight="238.0" prefWidth="388.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" BorderPane.alignment="CENTER">
+         <children>
+            <ComboBox fx:id="connectorsAC" layoutX="197.0" layoutY="249.0" onMouseClicked="#getConnectorAC" prefHeight="25.0" prefWidth="124.0" promptText="Select Me" />
+            <Label layoutX="57.0" layoutY="253.0" prefHeight="19.0" prefWidth="76.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Stecker Art" textFill="#ab8080" />
+            <Label alignment="CENTER" layoutX="34.0" layoutY="80.0" prefHeight="19.0" prefWidth="123.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Menge Phasen" textFill="#ab8080" />
+            <Label alignment="CENTER" layoutX="17.0" layoutY="168.0" prefHeight="19.0" prefWidth="156.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="StromStärke pro Phase" textAlignment="CENTER" textFill="#ab8080" />
+            <TextField fx:id="stromLabel" alignment="CENTER_RIGHT" layoutX="197.0" layoutY="164.0" prefHeight="25.0" prefWidth="124.0" promptText="[kW]" style="-fx-background-color: #515a5a; -fx-text-fill: white; -fx-border-color: #2874a6;" />
+            <ComboBox fx:id="phasen" layoutX="197.0" layoutY="76.0" onMouseClicked="#getPhasen" prefHeight="25.0" prefWidth="124.0" promptText="Select Me" />
+         </children>
+      </Pane>
+   </left>
+</BorderPane>

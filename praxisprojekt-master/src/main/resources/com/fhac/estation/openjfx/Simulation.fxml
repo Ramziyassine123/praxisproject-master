@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="628.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fhac.estation.openjfx.SimulationController">
+   <children>
+      <Pane prefHeight="628.0" prefWidth="700.0" style="-fx-background-color: #283747; -fx-border-color: #2874a6;">
+         <children>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="94.0" prefHeight="63.0" prefWidth="674.0" style="-fx-background-color: #212f3c;" text="You are now connected to your profile. You can either choose to make a new simulation or edit a previously rendered one." textAlignment="CENTER" textFill="#ab8080" wrapText="true">
+               <font>
+                  <Font size="18.0" />
+               </font></Label>
+            <ListView fx:id="simList" layoutX="60.0" layoutY="294.0" prefHeight="239.0" prefWidth="495.0" style="-fx-border-color: #2874a6;" />
+            <Label contentDisplay="CENTER" layoutX="60.0" layoutY="246.0" prefHeight="27.0" prefWidth="327.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="  Previous simulations :" textFill="#ab8080" />
+            <Label alignment="CENTER" layoutX="60.0" layoutY="196.0" prefHeight="27.0" prefWidth="233.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Click here to start a new simulation." textFill="#ab8080" />
+            <Button fx:id="start" layoutX="315.0" layoutY="196.0" mnemonicParsing="false" onAction="#switchToEditingWindow" prefHeight="27.0" prefWidth="71.0" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Start" textFill="WHITE" />
+            <Button fx:id="back" layoutX="600.0" layoutY="547.0" mnemonicParsing="false" onAction="#switchToLogin" prefHeight="27.0" prefWidth="55.0" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Back" textFill="WHITE" />
+            <Label fx:id="name" alignment="CENTER" contentDisplay="CENTER" layoutX="191.0" layoutY="31.0" prefHeight="47.0" prefWidth="249.0" style="-fx-background-color: #212f3c;" textFill="#ab8080">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+         </children></Pane>
+   </children>
+</AnchorPane>

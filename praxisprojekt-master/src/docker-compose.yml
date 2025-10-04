@@ -1,0 +1,32 @@
+version: "3"
+services:
+  db:
+    container_name: sch-db
+    image: postgres:12-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=smala
+      - POSTGRES_PASSWORD=smala
+      - POSTGRES_DB=smala
+    volumes:
+      - ./data/sch-pg:/var/lib/postgresql/data
+
+  smartcharginghub:
+    build: .
+    image: registry.git.fh-aachen.de/smarte_ladesaeulen/smartcharginghub:latest
+    container_name: SmartChargingHub
+    ports:
+      - "9000:9000" # http
+      - "9001:9001" # ocpp/ws
+    volumes:
+      # folders must exist with non root access pre start
+      - ./data:/data
+      - ./images:/static/images
+    environment:
+      FLASK_ENV: "production"
+      OCPP_PORT: 9001
+      HOST_URL: "http://localhost:9000"
+      DATABASE_URL: 'postgresql+psycopg2://smala:smala@db/smala'
+      LOG_LEVEL: "INFO"
+    depends_on:
+      - db

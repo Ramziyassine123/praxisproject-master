@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="628.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fhac.estation.openjfx.WelcomeWindow">
+   <children>
+      <Pane prefHeight="628.0" prefWidth="700.0" style="-fx-background-color: #283747; -fx-border-color: #2874a6;">
+         <children>
+            <Label ellipsisString="" layoutX="412.0" layoutY="223.0" opacity="0.7" prefHeight="67.0" prefWidth="231.0" style="-fx-background-color: #5d6d7e; -fx-border-color: #2874a6;" text="Not yet a member? Sign up then to get started." textAlignment="CENTER" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="110.0" layoutY="23.0" opacity="0.38" prefHeight="67.0" prefWidth="468.0" style="-fx-background-color: #515a5a; -fx-border-color: #2874a6;" text="The Electric Cars Simulator" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <Button fx:id="toLoginButton" contentDisplay="CENTER" layoutX="60.0" layoutY="314.0" mnemonicParsing="false" onAction="#switchToLogin" opacity="0.7" prefHeight="171.0" prefWidth="231.0" style="-fx-background-color: #212f3c a; -fx-border-color: #2874a6; -fx-background-radius: 10px; -fx-border-radius: 10px;" text="Login" textFill="#ab8080">
+               <font>
+                  <Font size="18.0" />
+               </font></Button>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="60.0" layoutY="223.0" opacity="0.7" prefHeight="67.0" prefWidth="231.0" style="-fx-background-color: #5d6d7e; -fx-border-color: #2874a6;" text="Are you a member already? Go on and log in" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Button fx:id="toSignupButton" contentDisplay="CENTER" layoutX="412.0" layoutY="314.0" mnemonicParsing="false" onAction="#switchToSignUp" opacity="0.7" prefHeight="171.0" prefWidth="231.0" style="-fx-border-radius: 10px; -fx-background-color: #212f3c; -fx-border-color: #2874a6; -fx-background-radius: 10px;" text="signUp" textFill="#ab8080">
+               <font>
+                  <Font size="18.0" />
+               </font></Button>
+            <Separator layoutX="344.0" layoutY="223.0" orientation="VERTICAL" prefHeight="354.0" prefWidth="0.0" style="-fx-background-color: #566573;" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="41.0" layoutY="97.0" prefHeight="95.0" prefWidth="618.0" text="This app allows the user to create, edit different scenarios with various variables. When done, the simulations can be exported for further use. " textAlignment="CENTER" textFill="#ab8080" textOverrun="CENTER_ELLIPSIS" wrapText="true">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>

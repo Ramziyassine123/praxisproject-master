@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fhac.estation.openjfx.WindowNetz">
+    <children>
+        <Pane layoutY="14.0" prefHeight="486.0" prefWidth="600.0" style="-fx-background-color: #283747; -fx-border-color: #2874a6;" AnchorPane.bottomAnchor="0.0">
+            <children>
+                <Button fx:id="sendExcel" layoutX="469.0" layoutY="434.0" mnemonicParsing="false" onAction="#insertToExcel" style="-fx-background-color: #515a5a; -fx-border-color: #2874a6;" text="send to excel" textFill="WHITE" />
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="43.0" layoutY="161.0" prefHeight="17.0" prefWidth="18.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="ID" textFill="#ab8080" />
+            <ComboBox fx:id="ids" layoutX="150.0" layoutY="158.0" prefHeight="25.0" prefWidth="347.0" />
+            <Button fx:id="sendBack" layoutX="279.0" layoutY="434.0" mnemonicParsing="false" onAction="#insertToNetzBase" style="-fx-background-color: #515a5a; -fx-border-color: #2874a6;" text="send to Database" textFill="WHITE" />
+            <Label alignment="CENTER" layoutX="155.0" layoutY="43.0" prefHeight="76.0" prefWidth="332.0" text="Window Netz" textFill="#ab8080">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </Label>
+            </children>
+        </Pane>
+    </children>
+</AnchorPane>

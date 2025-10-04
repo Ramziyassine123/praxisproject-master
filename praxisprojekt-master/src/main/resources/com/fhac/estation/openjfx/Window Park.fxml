@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="599.0" prefWidth="743.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fhac.estation.openjfx.WindowPark">
+    <children>
+        <Pane layoutY="2.0" prefHeight="695.0" prefWidth="743.0" style="-fx-border-color: #2874a6; -fx-background-color: #283747;" AnchorPane.bottomAnchor="2.0">
+            <children>
+                <Button fx:id="speichern" layoutX="627.0" layoutY="635.0" mnemonicParsing="false" onAction="#insertToExcel" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="save to excel" textFill="WHITE" />
+                <Label alignment="CENTER" layoutX="25.0" layoutY="124.0" prefHeight="25.0" prefWidth="40.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Name" textFill="#ab8080" />
+                <Label alignment="CENTER" layoutX="25.0" layoutY="289.0" prefHeight="27.0" prefWidth="117.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Elektrifizierungsrate " textFill="#ab8080" />
+            <TextField fx:id="beschreibung" layoutX="158.0" layoutY="174.0" prefHeight="99.0" prefWidth="336.0" style="-fx-border-color: #2874a6; -fx-text-fill: white; -fx-background-color: #515a5a;" />
+            <Label alignment="CENTER" layoutX="25.0" layoutY="211.0" prefHeight="25.0" prefWidth="82.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Beschreibung" textFill="#ab8080" />
+            <ComboBox fx:id="kartentyp" layoutX="421.0" layoutY="376.0" prefWidth="150.0" />
+            <Label alignment="CENTER" layoutX="14.0" layoutY="499.0" prefHeight="53.0" prefWidth="133.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Zuständiger Parkraumbewirtschafter" textAlignment="CENTER" textFill="#ab8080" wrapText="true" />
+            <TextField fx:id="elektrifizierungsrate" layoutX="158.0" layoutY="289.0" style="-fx-border-color: #2874a6; -fx-text-fill: white; -fx-background-color: #515a5a;" />
+            <Label alignment="CENTER" layoutX="329.0" layoutY="375.0" prefHeight="27.0" prefWidth="68.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Kartentyp" textFill="#ab8080" />
+            <Label alignment="CENTER" layoutX="25.0" layoutY="375.0" prefHeight="27.0" prefWidth="68.0" style="-fx-border-color: #2874a6; -fx-background-color: #212f3c;" styleClass="bo" text="Faktor" textFill="#ab8080" />
+            <TextField fx:id="faktor" layoutX="158.0" layoutY="375.0" style="-fx-border-color: #2874a6; -fx-text-fill: white; -fx-background-color: #515a5a;" />
+            <TextField fx:id="anfang" layoutX="158.0" layoutY="415.0" style="-fx-border-color: #2874a6; -fx-text-fill: white; -fx-background-color: #515a5a;" />
+            <TextField fx:id="ende" layoutX="421.0" layoutY="415.0" style="-fx-border-color: #2874a6; -fx-text-fill: white; -fx-background-color: #515a5a;" />
+            <Label alignment="CENTER" layoutX="25.0" layoutY="415.0" prefHeight="27.0" prefWidth="82.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Anfang Monat" textFill="#ab8080" />
+            <Label alignment="CENTER" layoutX="328.0" layoutY="415.0" prefHeight="27.0" prefWidth="72.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Ende Monat" textFill="#ab8080" />
+            <Button fx:id="send" alignment="CENTER" layoutX="496.0" layoutY="635.0" mnemonicParsing="false" onAction="#insertToParkBase" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="save to Database" textFill="WHITE" />
+            <Label alignment="CENTER" layoutX="363.0" layoutY="7.0" prefHeight="64.0" prefWidth="245.0" text="Window Park" textFill="#ab8080">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </Label>
+            <ListView fx:id="listPW" editable="true" layoutX="158.0" layoutY="500.0" prefHeight="114.0" prefWidth="375.0" />
+            <Button fx:id="add" layoutX="268.0" layoutY="459.0" mnemonicParsing="false" onAction="#addPW" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Add" textFill="WHITE" />
+            <Button fx:id="delete" layoutX="345.0" layoutY="459.0" mnemonicParsing="false" onAction="#deletePW" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Delete" textFill="WHITE" />
+            <TextField fx:id="numberPW" layoutX="158.0" layoutY="459.0" prefHeight="27.0" prefWidth="68.0" style="-fx-border-color: #2874a6; -fx-text-fill: white; -fx-background-color: #515a5a;" />
+            <Button fx:id="open" layoutX="421.0" layoutY="459.0" mnemonicParsing="false" onAction="#openWindowPW" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="open PW Window" textFill="WHITE" />
+            <Button fx:id="fetch" layoutX="627.0" layoutY="459.0" mnemonicParsing="false" onAction="#generateIdsPW" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="fetch PWs" textFill="WHITE" />
+            <ComboBox fx:id="pwBox" layoutX="552.0" layoutY="500.0" prefWidth="150.0" />
+            <TextField fx:id="name1" layoutX="158.0" layoutY="123.0" style="-fx-border-color: #2874a6; -fx-text-fill: white; -fx-background-color: #515a5a;" />
+            <Label alignment="CENTER" layoutX="26.0" layoutY="82.0" prefHeight="25.0" prefWidth="40.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="ID" textFill="#ab8080" />
+            <Label fx:id="id" alignment="CENTER" contentDisplay="CENTER" layoutX="158.0" layoutY="81.0" prefHeight="27.0" prefWidth="229.0" style="-fx-background-color: #515a5a; -fx-text-fill: white; -fx-border-color: #2874a6;" />
+            </children>
+        </Pane>
+    </children>
+</AnchorPane>

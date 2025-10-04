@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fx:id="ScrollPane1" fitToHeight="true" fitToWidth="true" hvalue="0.21" pannable="true" pickOnBounds="false" prefHeight="580.0" prefWidth="700.0" style="-fx-background-color: #283747; -fx-border-color: #2874a6;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fhac.estation.openjfx.EditingWindow">
+   <content>
+      <AnchorPane prefHeight="784.0" prefWidth="683.0" style="-fx-background-color: #283747; -fx-border-color: #2874a6;">
+         <children>
+            <TreeView fx:id="treeView" editable="true" layoutX="285.0" layoutY="279.0" prefHeight="423.0" prefWidth="322.0" style="-fx-border-color: #2874a6;" />
+            <Label fx:id="alerteRouge" layoutX="181.0" layoutY="78.0" prefHeight="18.0" prefWidth="454.0" textFill="#fd0606" wrapText="true" />
+            <Label contentDisplay="CENTER" layoutX="43.0" layoutY="22.0" prefHeight="78.0" prefWidth="596.0" style=": center; -fx-background-color: #212f3c;" text="Welcome to the Simulation Editor, here you can do everything from adding to deleting to editing every component of your simulation" textAlignment="CENTER" textFill="#ab8080" wrapText="true">
+               <font>
+                  <Font size="18.0" />
+               </font></Label>
+            <Button fx:id="nextButton" layoutX="583.0" layoutY="712.0" mnemonicParsing="false" onAction="#switchToNext" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Next" textFill="WHITE" />
+            <Button fx:id="buttonDelete" layoutX="221.0" layoutY="628.0" mnemonicParsing="false" onAction="#delete" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Delete" textFill="WHITE" />
+            <Label layoutX="25.0" layoutY="611.0" prefHeight="62.0" prefWidth="182.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6;" text="Select an item and click the button to delete it" textAlignment="CENTER" textFill="#ab8080" wrapText="true" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="25.0" layoutY="470.0" prefHeight="75.0" prefWidth="244.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6; -fx-alignment: center;" text="Choose an item then click to fetch the IDs to create items that are already created for a faster process." textAlignment="CENTER" textFill="#ab8080" wrapText="true" />
+            <TextField fx:id="numberItems" layoutX="152.0" layoutY="362.0" prefHeight="26.0" prefWidth="40.0" style="-fx-border-color: #2874a6;" />
+            <Button fx:id="addItems" layoutX="213.0" layoutY="362.0" mnemonicParsing="false" onAction="#addTreeChildren" prefHeight="27.0" prefWidth="46.0" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Add " textFill="WHITE" />
+            <Button fx:id="newWindowButton" layoutX="612.0" layoutY="279.0" mnemonicParsing="false" onAction="#openWindows" prefHeight="30.0" prefWidth="46.0" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="edit" textFill="WHITE" />
+            <ChoiceBox fx:id="models" layoutX="26.0" layoutY="559.0" prefHeight="26.0" prefWidth="145.0" />
+            <Button fx:id="fetch" layoutX="221.0" layoutY="558.0" mnemonicParsing="false" onAction="#generateIds" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Fetch" textFill="WHITE" />
+            <Button fx:id="back" layoutX="460.0" layoutY="712.0" mnemonicParsing="false" onAction="#switchToSimulation" prefHeight="27.0" prefWidth="50.0" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Back" textFill="WHITE" />
+            <RadioButton fx:id="netzChoice" layoutX="21.0" layoutY="398.0" mnemonicParsing="false" text="NetzAnschluss" textFill="WHITE">
+               <toggleGroup>
+                  <ToggleGroup fx:id="toggleGroup" />
+               </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="ladeChoice" layoutX="21.0" layoutY="428.0" mnemonicParsing="false" text="LadeSäule" textFill="WHITE" toggleGroup="$toggleGroup" />
+            <RadioButton fx:id="parkChoice" layoutX="23.0" layoutY="367.0" mnemonicParsing="false" text="Parkplatz" textFill="WHITE" toggleGroup="$toggleGroup" />
+            <Button fx:id="dsoButton" layoutX="472.0" layoutY="124.0" mnemonicParsing="false" onAction="#openDsoWindow" prefHeight="27.0" prefWidth="116.0" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="open Dso Window" textFill="WHITE" />
+            <ListView fx:id="listDso" layoutX="106.0" layoutY="161.0" prefHeight="97.0" prefWidth="482.0" />
+            <Button fx:id="buttonDelete2" layoutX="347.0" layoutY="124.0" mnemonicParsing="false" onAction="#deleteDso" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Delete" textFill="WHITE" />
+            <Button fx:id="addDso" layoutX="294.0" layoutY="124.0" mnemonicParsing="false" onAction="#addDso" prefHeight="27.0" prefWidth="46.0" style="-fx-border-color: #2874a6; -fx-background-color: #515a5a;" text="Add " textFill="WHITE" />
+            <TextField fx:id="numberDso" layoutX="245.0" layoutY="124.0" prefHeight="26.0" prefWidth="40.0" style="-fx-border-color: #2874a6;" />
+            <Label alignment="CENTER" layoutX="109.0" layoutY="123.0" prefHeight="29.0" prefWidth="123.0" style="-fx-border-color: #2874a6; -fx-background-color: #212f3c;" text="DSOs" textFill="#ab8080" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="279.0" prefHeight="75.0" prefWidth="244.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6; -fx-alignment: center;" text="Choose an item and click the add button to create it, or put in the number of items before clicking the button to create a large number of items at the same time." textAlignment="CENTER" textFill="#ab8080" wrapText="true" />
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="123.0" prefHeight="142.0" prefWidth="74.0" style="-fx-background-color: #212f3c; -fx-border-color: #2874a6; -fx-alignment: center;" text="click the add button to create DSOs or put in a number to create many at the same time." textAlignment="CENTER" textFill="#ab8080" wrapText="true" />
+         </children>
+         <padding>
+            <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
+         </padding>
+      </AnchorPane>
+   </content>
+</ScrollPane>
